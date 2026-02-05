@@ -140,27 +140,18 @@ ashes-project-backend-nest/
 
 ### Why An Application Layer (NestJS Best Practice)
 
-Nest encourages **modular feature boundaries** and **provider encapsulation** via modules. In this architecture, the `application/` layer is the home for use‑case services that orchestrate domain logic and infrastructure adapters, while staying independent of HTTP/GraphQL delivery details. This aligns with Nest’s recommended module‑based organization (feature modules with explicit imports/exports) and improves testability and maintainability by keeping orchestration separate from domain rules and transport concerns.
+Nest encourages **modular feature boundaries** and **provider encapsulation** via modules. In this architecture, the `application/` layer is the home for use‑case services that orchestrate domain logic and infrastructure adapters, while staying independent of HTTP/GraphQL delivery details. This aligns with Nest’s recommended module‑based organization (feature modules with explicit imports/exports) and improves testability and maintainability by keeping orchestration separate from domain rules and transport concerns. [Modules](https://docs.nestjs.com/modules)
 
-### Design Decisions & NestJS Best Practices (Evidence)
+### Design Decisions & NestJS Best Practices
 
-- **Feature modules per bounded context**: Nest recommends grouping related controllers/providers into feature modules and importing them into the root module. This maps cleanly to DDD bounded contexts (e.g., `CryptoModule` as a feature module).
-- **Providers for orchestration logic**: Nest expects controllers to delegate to providers (services) for application logic. Use‑case services in `application/` are registered as providers and injected where needed.
-- **Module encapsulation and explicit exports**: Providers are encapsulated by default and must be exported for cross‑module use, which aligns with explicit layer boundaries (domain/application/infrastructure).
-- **Custom logger via DI**: Nest’s recommended approach for advanced logging is to implement `LoggerService` and provide it through a module. This justifies the shared logging module and injected logger token.
-- **Custom providers for interface/infra bindings**: Nest supports custom provider tokens and factory providers, which is the pattern used for binding interfaces to infrastructure implementations.
-- **Interfaces layer with controllers + middleware**: Nest’s design uses controllers for transport concerns and middleware registered at the module boundary, which matches the `interfaces/` layer responsibilities.
-- **GraphQL module integration**: Nest recommends using `@nestjs/graphql` and a driver (Apollo/Mercurius) for GraphQL support, which maps to the `interfaces/graphql` module setup.
-- **Dependency injection for shared services**: Nest’s DI fundamentals justify injecting cross‑cutting services (logger/config) rather than static imports.
-
-### Evidence (NestJS Docs)
-
-- Modules
-- Providers
-- Dependency Injection
-- Custom Providers
-- Middleware
-- GraphQL
+- **Feature modules per bounded context**: Nest recommends grouping related controllers/providers into feature modules and importing them into the root module. This maps cleanly to DDD bounded contexts (e.g., `CryptoModule` as a feature module). [Modules](https://docs.nestjs.com/modules)
+- **Providers for orchestration logic**: Nest expects controllers to delegate to providers (services) for application logic. Use‑case services in `application/` are registered as providers and injected where needed. [Providers](https://docs.nestjs.com/providers)
+- **Module encapsulation and explicit exports**: Providers are encapsulated by default and must be exported for cross‑module use, which aligns with explicit layer boundaries (domain/application/infrastructure). [Modules](https://docs.nestjs.com/modules)
+- **Custom logger via DI**: Nest’s recommended approach for advanced logging is to implement `LoggerService` and provide it through a module. This justifies the shared logging module and injected logger token. [Logger](https://docs.nestjs.com/techniques/logger)
+- **Custom providers for interface/infra bindings**: Nest supports custom provider tokens and factory providers, which is the pattern used for binding interfaces to infrastructure implementations. [Custom Providers](https://docs.nestjs.com/fundamentals/custom-providers)
+- **Interfaces layer with controllers + middleware**: Nest’s design uses controllers for transport concerns and middleware registered at the module boundary, which matches the `interfaces/` layer responsibilities. [Middleware](https://docs.nestjs.com/middleware)
+- **GraphQL module integration**: Nest recommends using `@nestjs/graphql` and a driver (Apollo/Mercurius) for GraphQL support, which maps to the `interfaces/graphql` module setup. [GraphQL](https://docs.nestjs.com/graphql)
+- **Dependency injection for shared services**: Nest’s DI fundamentals justify injecting cross‑cutting services (logger/config) rather than static imports. [Providers](https://docs.nestjs.com/providers)
 
 ---
 
